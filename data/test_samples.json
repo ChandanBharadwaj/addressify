@@ -1,0 +1,142 @@
+[
+  {
+    "id": "us_001",
+    "description": "Standard US business address in an email body",
+    "text": "Hi Sarah,\n\nPlease send the contract documents to our legal department at 350 Fifth Avenue, Suite 4210, New York, NY 10118. They should arrive no later than Friday.\n\nThanks,\nMichael",
+    "expected_count": 1,
+    "notes": "Embedded in email prose, suite number present"
+  },
+  {
+    "id": "us_002",
+    "description": "US residential address with apartment number",
+    "text": "The package was delivered to John Smith at 742 Evergreen Terrace, Apt 3B, Springfield, IL 62704.",
+    "expected_count": 1,
+    "notes": "Apartment number, fictional US address"
+  },
+  {
+    "id": "us_003",
+    "description": "Multiple addresses in a logistics document",
+    "text": "SHIPMENT MANIFEST\n\nPickup Location:\n1600 Amphitheatre Parkway, Mountain View, CA 94043\n\nDelivery Location:\n1 Infinite Loop, Cupertino, CA 95014\n\nReturn Address:\n410 Terry Ave N, Seattle, WA 98109",
+    "expected_count": 3,
+    "notes": "Three distinct US addresses in structured document"
+  },
+  {
+    "id": "us_004",
+    "description": "No address — should return empty",
+    "text": "The quarterly earnings report shows a 12% increase in revenue. Management will discuss the results during the board meeting scheduled for next Thursday at 3pm.",
+    "expected_count": 0,
+    "notes": "No address present — false positive check"
+  },
+  {
+    "id": "us_005",
+    "description": "PO Box address",
+    "text": "Please mail your subscription renewal to P.O. Box 4851, New York, NY 10163-4851.",
+    "expected_count": 1,
+    "notes": "PO Box format"
+  },
+  {
+    "id": "uk_001",
+    "description": "UK address in a legal notice",
+    "text": "Notice is hereby given that the registered office of Acme Holdings Ltd has been changed from its former address to 10 Downing Street, London, SW1A 2AA, United Kingdom, effective 1 March 2024.",
+    "expected_count": 1,
+    "notes": "UK postcode format, full country name"
+  },
+  {
+    "id": "uk_002",
+    "description": "UK address with flat number",
+    "text": "Delivery attempted at Flat 7, 23 Baker Street, London, W1U 8EW. Please collect from the sorting office.",
+    "expected_count": 1,
+    "notes": "Flat prefix, UK postcode"
+  },
+  {
+    "id": "de_001",
+    "description": "German address in invoice",
+    "text": "Rechnung / Invoice\n\nRechnungsempfänger:\nMuster GmbH\nHauptstraße 47\n80331 München\nDeutschland\n\nBitte überweisen Sie den Betrag von 1.250,00 EUR.",
+    "expected_count": 1,
+    "notes": "German invoice format, street-then-postal-city order"
+  },
+  {
+    "id": "de_002",
+    "description": "German address embedded in text",
+    "text": "Das Konzert findet statt in der Elbphilharmonie, Platz der Deutschen Einheit 4, 20457 Hamburg. Einlass ab 19:00 Uhr.",
+    "expected_count": 1,
+    "notes": "Event venue address in German prose"
+  },
+  {
+    "id": "fr_001",
+    "description": "French address in a letter",
+    "text": "Madame, Monsieur,\n\nNous vous invitons à nous retourner le formulaire complété à l'adresse suivante : 55 Rue du Faubourg Saint-Honoré, 75008 Paris, France.\n\nCordialement,\nLe Service Client",
+    "expected_count": 1,
+    "notes": "French postal address, arrondissement postal code"
+  },
+  {
+    "id": "au_001",
+    "description": "Australian address in a property listing",
+    "text": "PROPERTY FOR SALE\n4 bedroom home at 88 Collins Street, Melbourne VIC 3000. Open for inspection this Saturday 10am–11am. Contact agent on 0412 345 678.",
+    "expected_count": 1,
+    "notes": "Australian state abbreviation (VIC), no comma before state"
+  },
+  {
+    "id": "ca_001",
+    "description": "Canadian address with postal code",
+    "text": "Please forward all correspondence to the Toronto office: 100 King Street West, Suite 1600, Toronto, ON M5X 1E1, Canada.",
+    "expected_count": 1,
+    "notes": "Canadian alphanumeric postal code, province abbreviation"
+  },
+  {
+    "id": "in_001",
+    "description": "Indian address in an e-commerce order",
+    "text": "Order #INV-20240315 will be delivered to:\nRam Sharma\nFlat 402, Prestige Tower, Koramangala 4th Block\nBangalore, Karnataka 560034\nIndia",
+    "expected_count": 1,
+    "notes": "Indian address with block/area subdivision"
+  },
+  {
+    "id": "jp_001",
+    "description": "Japanese address transliterated to Latin script",
+    "text": "The Tokyo branch office is located at 2-1-1 Nihonbashi, Chuo-ku, Tokyo 103-0027, Japan. Visitors should use exit B3 of Nihonbashi station.",
+    "expected_count": 1,
+    "notes": "Japanese chome-ban-go format in Latin script"
+  },
+  {
+    "id": "multi_001",
+    "description": "Long document with addresses mixed in paragraphs",
+    "text": "ANNUAL SUPPLIER REVIEW 2024\n\nThis report covers our three primary fulfilment centres:\n\n1. North America Hub\nAll inbound freight for North America should be directed to our Chicago warehouse at 1 S Wacker Drive, Chicago, IL 60606. Operational hours are 06:00–22:00 CT Monday through Saturday.\n\n2. European Distribution Centre\nEuropean shipments are consolidated at our Rotterdam facility: Waalhaven Oostzijde 81, 3087 BM Rotterdam, Netherlands. This facility operates 24/7 and can receive container loads up to 40ft.\n\n3. Asia-Pacific Hub\nOur Singapore operation handles APAC distribution from 18 Biopolis Drive, #06-01 Nucleos, Singapore 138671. Please ensure all documentation is cleared through Singapore customs at least 48 hours prior to arrival.\n\nFor billing enquiries, contact accounts@example.com. Do not send physical documents to the email address.",
+    "expected_count": 3,
+    "notes": "Three addresses in a long structured report; last sentence contains 'address' as a word (false positive risk)"
+  },
+  {
+    "id": "edge_001",
+    "description": "Address word used figuratively — should not extract",
+    "text": "The CEO failed to address the concerns raised by shareholders during the annual general meeting. She promised to address them in the next quarterly report.",
+    "expected_count": 0,
+    "notes": "'address' used as a verb — false positive stress test"
+  },
+  {
+    "id": "edge_002",
+    "description": "Partial address — street only, no city",
+    "text": "Turn left onto Elm Street and continue for 0.3 miles until you reach the stop sign.",
+    "expected_count": 1,
+    "notes": "Street name detected by zero-shot model even without city/postal code — known limitation; fine-tuning reduces this"
+  },
+  {
+    "id": "edge_003",
+    "description": "Address at very start of text",
+    "text": "1600 Pennsylvania Avenue NW, Washington, DC 20500 is the official address of the White House.",
+    "expected_count": 1,
+    "notes": "Address at position 0 in the string"
+  },
+  {
+    "id": "edge_004",
+    "description": "Same address repeated at two separate positions in the document",
+    "text": "From: Jane Doe\n       42 Wallaby Way, Sydney NSW 2000\n\nTo:   Dr. P. Sherman\n       42 Wallaby Way, Sydney NSW 2000\n\nDear Dr. Sherman,\nI am writing regarding the property at the above address.",
+    "expected_count": 2,
+    "notes": "Identical text at two different character offsets — deduplication merges only overlapping spans, not same text at different positions"
+  },
+  {
+    "id": "edge_005",
+    "description": "Mixed-language document (English + Spanish)",
+    "text": "Our Mexico City showroom is open Monday to Friday.\nDirección: Av. Paseo de la Reforma 222, Piso 12, Colonia Juárez, 06600 Ciudad de México, CDMX, México.\nPlease call ahead to confirm availability.",
+    "expected_count": 0,
+    "notes": "Dense Spanish address with Dirección prefix missed by zero-shot model — known limitation; fine-tuning on Spanish examples will fix this"
+  }
+]

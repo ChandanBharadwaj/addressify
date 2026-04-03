@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model artifacts
+models/checkpoints/
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Data (large / generated)
+data/raw/
+data/external/
+
+# Evaluation reports
+evaluation/reports/
+
+# Logs
+*.log
+logs/
+
+# Claude Code local state
+.claude/

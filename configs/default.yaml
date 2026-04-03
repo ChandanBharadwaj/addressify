@@ -1,0 +1,10 @@
+gliner:
+  model_name: "urchade/gliner_multi_pii-v1"
+  checkpoint_path: "models/gliner-finetuned/final"
+  span_threshold: 0.15
+  component_threshold: 0.05
+  max_words_per_chunk: 300
+  overlap_words: 50
+
+data:
+  sample_data_path: "data/sample_training_data.jsonl"
